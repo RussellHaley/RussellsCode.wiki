@@ -148,3 +148,6 @@ I typically use a PC-BSD desktop computer as it's easy and I really like using Z
 
 Since I have started building in my home directory without a jail, I can copy items much faster and generally have the freedom required to mount and unmount things from a single console, but I have now run into a case where an update to my host computer broke my u-boot build. While not an insurmountable problem, it does create a case for using a jail to isolate your build tools from your host system (which you may need updates for!). 
 
+**Booting From NAND**
+On the older Digi Imx53 platform a jumper could be set to toggle the boot location from sd to nand flash. I had experimented with running u-boot from nand which can in turn be used to load the kernel file from nand using u-boot variables and commands. Once the kernel was running I could then mount a USB rootfs. I only had this working for a week or so before I broke it again and could never get it running a second time.
+
