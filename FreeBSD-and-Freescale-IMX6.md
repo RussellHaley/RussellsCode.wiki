@@ -1,7 +1,7 @@
 
-So you said you have been over the crossbuild and sd card image pages already and things are still fuzzy? [Crochet](https://github.com/freebsd/crochet) is a great tool that produces standardized images for many supported platforms, but the scripts add a layer of complexity that is a setback when you are first learning to build FreeBSD for arm. SO, here are my build steps. I feel this is original content as I built up this information over years of tears and more tears (ask the guys on the email list how many tears they shed trying to help me through this!). However, this is largely the same information found on the [FreeBSD Wiki](https://wiki.freebsd.org/FreeBSD/arm) . 
+So you said you have been over the crossbuild and sd card image pages already and things are still fuzzy? [Crochet](https://github.com/freebsd/crochet) is a great tool that produces standardized images for many supported platforms, but the scripts add a layer of complexity that is a setback when you are first learning to build FreeBSD for arm. 
 
-The basic steps I use to build my image are:
+Fine then, here are my build steps. I feel this is original content as I built up this information over years of tears and more tears (ask the guys on the arm email list how many tears they shed trying to help me through this). However, this is largely the same information found on the [FreeBSD Wiki](https://wiki.freebsd.org/FreeBSD/arm). 
 
 # Crossbuilding for IMX6 Freescale
 
