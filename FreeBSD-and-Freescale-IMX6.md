@@ -137,7 +137,7 @@ I have not verified this is correct code.
 
 **Booting from the network**
 
-The main build reference for all of this is on the FreeBSD wiki. The crossbuild page provides an excellent build tutorial and explains how to boot the kernel from sftp and mount the rootfs using an nfs mount point. 
+The main build reference for all of this is on the FreeBSD wiki. The crossbuild page provides an excellent build tutorial and explains how to boot the kernel from tftp and mount the rootfs using an nfs mount point. 
 
 https://wiki.freebsd.org/FreeBSD/arm/crossbuild
 
@@ -149,5 +149,54 @@ I typically use a PC-BSD desktop computer as it's easy and I really like using Z
 Since I have started building in my home directory without a jail, I can copy items much faster and generally have the freedom required to mount and unmount things from a single console, but I have now run into a case where an update to my host computer broke my u-boot build. While not an insurmountable problem, it does create a case for using a jail to isolate your build tools from your host system (which you may need updates for!). 
 
 **Booting From NAND**
-On the older Digi Imx53 platform a jumper could be set to toggle the boot location from sd to nand flash. I had experimented with running u-boot from nand which can in turn be used to load the kernel file from nand using u-boot variables and commands. Once the kernel was running I could then mount a USB rootfs. I only had this working for a week or so before I broke it again and could never get it running a second time.
+On the older Digi Imx53 platform a jumper could be set to toggle the boot location from sd to in internal nand flash. I had experimented with running u-boot from nand which can in turn could be used to load the kernel file from SD using u-boot variables and commands. Once the kernel was running I could then mount a USB rootfs. I only had this working for a week or so before I broke it again and could never get it running a second time.
+
+However, my projected next attempt was to copy the kernel onto the nand flash using u-boot commands through the command line terminal and then updating u-boot to load the kernel directly from nand. This could technically also be done using ubldr as well. Here are some notes that outlined a script to do this:
+
+    echo ====Set Variables====
+    setenv kernel_file /CCWMX53/kernel
+    setenv u-boot_file /CCWMX53/u-boot.bin
+    setenv ramdisk_file /CCWMX53/uRamdisk
+
+    setenv u-boot_size 0x800
+    setenv kernel_size 0x1800
+    setenv ramdisk_size 0x1800
+
+
+    setenv u-boot_nand_offset 0x400  //original was 40000000 Should this be 0x400?
+    setenv u-boot_size 0x800
+
+
+    setenv kernel_addr 0x70800000
+    setenv ramdisk_addr 0x40100000
+
+    echo ===== U-Boot settings =====
+    setenv load_u-boot 'tftp ${loadaddr} ${u-boot_file}'
+    setenv install_u-boot 'protect off ${u-boot_nand_offset}
+    +${u-boot_size};era ${u-boot_nand_offset} +${u-boot_size};cp.b
+    ${loadaddr} ${u-boot_nand_offset} ${u-boot_size};saveenv'
+    setenv update_u-boot run load_u-boot install_u-boot
+
+    echo ===== FreeBSD Kernel settings =====
+    setenv load_kernel 'tftp ${loadaddr} ${kernel_file};'
+    setenv install_kernel 'era ${kernel_addr} + ${kernel_size};cp.b
+    ${loadaddr} ${kernel_addr} ${kernel_size}'
+    setenv update_kernel run load_kernel install_kernel
+
+    echo ===== Ramdisk settings =====
+    setenv load_ramdisk 'tftp ${loadaddr} ${ramdisk_file};'
+    setenv install_ramdisk 'era ${ramdisk_addr} + ${ramdisk_size};cp.b
+    ${loadaddr} ${ramdisk_addr} ${ramdisk_size}'
+    setenv update_ramdisk run load_ramdisk install_ramdisk
+
+    echo ===== Save new definitions =====
+    saveenv
+
+The important part would be this:
+
+ setenv load_kernel 'tftp ${loadaddr} ${kernel_file};'
+    setenv install_kernel 'era ${kernel_addr} + ${kernel_size};cp.b
+    ${loadaddr} ${kernel_addr} ${kernel_size}'
+
+which would load the kernel into memory using tftp, erasing whatever is on the nand using era and then using cp.d to write the kernel to the nand. None of this was ever attempted and this should be considered pseudo-code not a working prototype.
 
