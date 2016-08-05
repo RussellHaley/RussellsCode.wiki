@@ -203,3 +203,9 @@ which would load the kernel into memory using tftp, erasing whatever is on the n
 
 _None of this was ever attempted and this should be considered pseudo-code not a working prototype_. Moreover, I am SURE there is an easier way to do this. In the end, if you could achieve something like this using ubldr instead of loading the kernel directly, you could then still have a standard image on some other medium (including an updatable kernel) and also utilize what would otherwise be an unused nand chip.
 
+> Update: From a gentleman named Ron on the mailing list: 
+
+_My Sheevaplug loads the kernel from NAND which mounts the rootfs from USB-stick. And does this for a couple of years already. I used to have a rootfs on nandfs(5) also, but nandfs is not stable enough._
+
+nandtool erase dev=/dev/gnand0s.fbsd-boot
+dd if=/tmp/kernel.bin of=/dev/gnand0s.fbsd-boot bs=2k conv=sync
