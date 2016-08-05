@@ -1,3 +1,4 @@
+
 You said you have been over the crossbuild and sd card image pages already though. The basic steps I use to build my image are:
 
 
@@ -16,6 +17,7 @@ THEN
     cd .../src
 
 The buildworld target creates all the compilers and the userland utilities
+
     make TARGET=arm TARGET_ARCH=armv6 -j10 buildworld 
 
 buildkernel creates the kernel and all the loadable modules. The specific kernel for the platform can be customized through the files under src/sys/arm/conf
@@ -79,7 +81,7 @@ the output can be found in a folder such as:
 ## 7. Install the kernel
     make TARGET=arm TARGET_ARCH=armv6 KERNCONF=IMX6 installkernel DESTDIR=/mnt/bsdpart
 
-
+# Customizing your kernel and build image
 Configuration can be adapted by modifying specifying an src.conf file using SRCCONF variable. See the rather awkwardly documented src.conf(5) man page here:
 
 https://www.freebsd.org/cgi/man.cgi?query=src.conf&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
@@ -88,7 +90,7 @@ and the "main" make configuration file here:
 
 https://www.freebsd.org/cgi/man.cgi?query=make.conf&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
 
-and the main build page is:
+and the main build page with more information about the make targets is here:
 
 https://www.freebsd.org/cgi/man.cgi?query=build&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
 
@@ -101,36 +103,31 @@ https://www.freebsd.org/doc/en/articles/nanobsd/howto.html
 
 
 
-More Info: 
+### More Info: 
 
-- Writing the installworld to sd card takes FOREVER. I've tried to get fancy and speed up the installation by creating a memorydisk image first and then copying everything into that. 
+**Writing to memdisk instead of little files to the sd card**
+
+Writing the installworld to sd card takes FOREVER. I've tried to get fancy and speed up the installation by creating a memorydisk image first and then copying everything into that.
 
     truncate -s 1024M imx6.img
-
     sudo mdconfig -f imx6.img -u0
-
     gpart create -s mbr md0
-
     gpart add -t fat32 -b 1M -s 50M md0
-
     newfs_msdos -F32 /dev/md0s1
-
     gpart add -t freebsd md0
-
     sudo newfs /dev/md0s2
-
     sudo dd if=u-boot of=md0 seek=2 --> This didn't seem to work
-
     make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/memdisk installworld distribution 
-
     make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/memdisk installkernel
-
     umount /mnt
-
     mdconfig -d -u0
-
     sysctl kern.geom.debugflags=16
-
     dd if=imx6.img of=/dev/da0 bs=4096k
 
+
 I have not verified this is correct code.
+
+**Booting from the network**
+
+There is excellent information on the wiki about loading the kernel via ftpd and the root filesystem via an nfs mount. 
+https://wiki.freebsd.org/FreeBSD/arm/crossbuild
