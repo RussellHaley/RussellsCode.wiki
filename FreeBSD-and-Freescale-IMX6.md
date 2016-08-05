@@ -44,7 +44,7 @@ I believe my notes here differ from the crochet install. It's been a long time s
     sudo mount /dev/da4s1 /mnt/fatpart
     sudo mount /dev/da4s2 /mnt/bsdpart
 
-3) build u-boot from ports: 
+## 3. build u-boot from ports: 
 
 For the hummingboard, we can use the sysutil/u-boot-cubox-hummingboard port:
 
@@ -59,22 +59,23 @@ the output can be found in a folder such as:
 >    pkg install arm-none-eabi-gcc492
 >solves the problem
 
-4) Write u-boot to the disk
-    sudo dd if=u-boot of=md0 seek=2 --> This didn't seem to work
+##4. Write u-boot to the disk
+    sudo dd if=u-boot of=md0 seek=2 
+
+> This didn't seem to work:
 > sudo dd if=u-boot.imx of=md0 seek=2
 > 540+0 records in
 > 540+0 records out
 > 276480 bytes transferred in 0.016680 secs (16575537 bytes/sec)
 
-5) copy ubldr into the msdos partition
-#TODO
+## 5. Copy ubldr into the msdos partition
+> TODO
 
-6) Install the userland
+## 6. Install the userland
     make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/bsdpart installworld distribution 
 
-7) install the kernel
+## 7. Install the kernel
     make TARGET=arm TARGET_ARCH=armv6 KERNCONF=IMX6 installkernel DESTDIR=/mnt/bsdpart
-
 
 
 Configuration can be adapted by modifying specifying an src.conf file using SRCCONF variable. See the rather awkwardly documented src.conf(5) man page here:
@@ -90,8 +91,7 @@ and the main build page is:
 https://www.freebsd.org/cgi/man.cgi?query=build&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
 
 
-
-Creating a minimalist installation can also be achieved using NANOBSD, which is currently under construction by Warner Losh, but I don't know too much more than this. a
+Note: Creating a minimalist installation can also be achieved using NANOBSD, which is currently under construction by Warner Losh, but I don't know too much more than this. a
 
 https://bsdrp.net/documentation/technical_docs/nanobsd
 
