@@ -1,5 +1,7 @@
 
-You said you have been over the crossbuild and sd card image pages already though. The basic steps I use to build my image are:
+So you said you have been over the crossbuild and sd card image pages already and things are still fuzzy? Crochet is a great tool that produces standardized images for many supported platforms, but the scripts add a layer of complexity that is a setback when you are first learning to build FreeBSD for arm. SO, here are my build steps. I feel this is original content as I built up this information over years of tears and more tears (ask the guys on the email list how many tears they shed trying to help me through this!). However, this is largely the same information found on the FreeBSD wiki. 
+
+The basic steps I use to build my image are:
 
 # Crossbuilding for IMX6 Freescale
 
@@ -12,9 +14,13 @@ Set up a Projects directory under our home folder.
 I have a core i7 and an SSD so I load up the number of concurrent jobs with -j10 or -j20
 
     svn checkout https://svn0.us-west.FreeBSD.org/base/head .../src
+
 OR
+
     svn up .../src
+
 THEN
+
     cd .../src
 
 The buildworld target creates all the compilers and the userland utilities
@@ -132,6 +138,12 @@ Writing the installworld to sd card takes FOREVER. I've tried to get fancy and s
 I have not verified this is correct code.
 
 **Booting from the network**
-The main build reference for 
-There is excellent information on the wiki about loading the kernel via ftpd and the root filesystem via an nfs mount. 
+
+The main build reference for all of this is on the FreeBSD wiki. The crossbuild page provides an excellent build tutorial and explains how to boot the kernel from sftp and mount the rootfs using an nfs mount point. 
+
 https://wiki.freebsd.org/FreeBSD/arm/crossbuild
+
+
+**Build locations**
+I typically use a PC-BSD desktop computer as it's easy and I really like using ZFS. Up until recently I would do all my crossbuilding in a FreeBSD jail. The provided good isolation from my main system but had the drawback that copying files in and out of the jail was difficult due to security restrictions, albeit because I didn't have it set up very well. Since I have started building in my home directory without a jail, I can copy items much faster, but I have now run into a case where an update to my host computer broke my u-boot build. While not an insurmountable problem, it does create a case for using a jail to isolate your build tools from your host system (which you may need updates for!). 
+
