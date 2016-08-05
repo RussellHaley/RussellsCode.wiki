@@ -47,8 +47,6 @@ buildkernel creates the kernel and all the loadable modules. The specific kernel
     gpart add -t fat32 -b 1M -s 50M da4
     sudo newfs_msdos -F32 /dev/da4s1
 
-I believe my notes here differ from the crochet install. It's been a long time since I've built the image myself so I don't remeber if this is correct. Also, does this create a daXs1 or a daXp1?
-
     gpart add -t freebsd da4
     sudo newfs /dev/da4s2
    
