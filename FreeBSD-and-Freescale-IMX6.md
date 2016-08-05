@@ -1,9 +1,3 @@
-1. Would love to read your notes on Hummingboard. I am using Wandboard and Wandboard Dual for testing purposes and have been able to get FreeBSD binary image (from the website) loaded and functioning albeit it's way too slow even for rudimentary tasks such as vi (on the Solo). I suspect 512MB is not sufficient. Ultimately, I would like to be able to make a smaller image ourselves but have been having a hell of a time with Crochet
-
-Okay, well I have had overall good success with the dual core pro version of the Solid-Run SOM paired with the "hummingboard" development board with 1 GB of RAM. I don't share your concern about performance as I have run a number of applications and build C applications and run Lua and some other scripts without issue. I would however say that loading anything from SD card is painfully slow (as they are very slow), especially as it turns out FreeBSD reads and writes much slower to an SD card than GNU/Linux does; about 30% slower if I remember correctly (Did anyone ever write a problem report for that?). However, running pkg and even building ports is acceptable for most things. 
-
-My notes are really a list of build steps to create an image myself instead of using crochet. 
-
 You said you have been over the crossbuild and sd card image pages already though. The basic steps I use to build my image are:
 
 
