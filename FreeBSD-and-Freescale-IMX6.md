@@ -1,6 +1,7 @@
 
 You said you have been over the crossbuild and sd card image pages already though. The basic steps I use to build my image are:
 
+# Crossbuilding for IMX6 Freescale
 
 ## 1. Build everything. 
 
@@ -82,18 +83,22 @@ the output can be found in a folder such as:
     make TARGET=arm TARGET_ARCH=armv6 KERNCONF=IMX6 installkernel DESTDIR=/mnt/bsdpart
 
 # Customizing your kernel and build image
-Configuration can be adapted by modifying specifying an src.conf file using SRCCONF variable. See the rather awkwardly documented src.conf(5) man page here:
+
+Conf files 
+
+The main place to customize the kernel is using the kernel configuration files under .../src/sys/arm/conf as noted above. 
+
+Configuring what packages are build for a specific project (i.e. shrink your installation) can be done using the SRCCONF variable. See the rather awkwardly documented src.conf(5) man page here:
 
 https://www.freebsd.org/cgi/man.cgi?query=src.conf&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
 
-and the "main" make configuration file here: 
+The "main" make.conf(5) configuration file is here: 
 
 https://www.freebsd.org/cgi/man.cgi?query=make.conf&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
 
-and the main build page with more information about the make targets is here:
+and the main build page with more information about the make targets and some of the more common variables available is here (but not SRCCONF!):
 
 https://www.freebsd.org/cgi/man.cgi?query=build&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
-
 
 Note: Creating a minimalist installation can also be achieved using NANOBSD, which is currently under construction by Warner Losh, but I don't know too much more than this. But here are some references of unknown freshness.
 
@@ -102,8 +107,7 @@ https://bsdrp.net/documentation/technical_docs/nanobsd
 https://www.freebsd.org/doc/en/articles/nanobsd/howto.html
 
 
-
-### More Info: 
+### Other build tricks : 
 
 **Writing to memdisk instead of little files to the sd card**
 
@@ -128,6 +132,6 @@ Writing the installworld to sd card takes FOREVER. I've tried to get fancy and s
 I have not verified this is correct code.
 
 **Booting from the network**
-
+The main build reference for 
 There is excellent information on the wiki about loading the kernel via ftpd and the root filesystem via an nfs mount. 
 https://wiki.freebsd.org/FreeBSD/arm/crossbuild
