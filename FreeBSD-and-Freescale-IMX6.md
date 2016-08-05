@@ -1,24 +1,34 @@
 You said you have been over the crossbuild and sd card image pages already though. The basic steps I use to build my image are:
 
 
-1) Build everything. I have a core i7 and an SSD so I load up the jobs with -j10
+## 1. Build everything. 
+
+Set up a Projects directory under our home folder. 
+mkdir -p ~/Projects/hummingboard/src
+
+I have a core i7 and an SSD so I load up the jobs with -j10
 
 svn checkout https://svn0.us-west.FreeBSD.org/base/head .../src
 OR
 svn up .../src
 
-cd /usr/src
-make TARGET=arm TARGET_ARCH=armv6 -j10 buildworld 
+cd .../src
 
-make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 KERNCONF=IMX6 -j10 buildkernel 
+The buildworld target creates all the compilers and the userland utilities
+    make TARGET=arm TARGET_ARCH=armv6 -j10 buildworld 
 
-2)Format the sd card:
+buildkernel creates the kernel and all the loadable modules. The specific kernel for the platform
+can be customized through the files under src/sys/arm/conf
+
+    make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 KERNCONF=IMX6 -j10 buildkernel 
+
+## 2. Format the sd card:
 
 1 - 10 mb at the front of the sd card unpartitioned
 MBR partition Scheme
   10 - 100 mb fat32 partition for ubldr and uEnv.txt u-boot configuration file
   
-#Note: first use gpart to destroy everything that may already exist
+Note: first use gpart to destroy everything that may already exist
 
 sudo mkdir /mnt/fatpart
 sudo mkdir /mnt/bsdpart
