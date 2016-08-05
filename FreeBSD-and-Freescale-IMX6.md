@@ -105,24 +105,21 @@ More Info:
 
 - Writing the installworld to sd card takes FOREVER. I've tried to get fancy and speed up the installation by creating a memorydisk image first and then copying everything into that. 
 
-`truncate -s 1024M imx6.img `
-`sudo mdconfig -f imx6.img -u0 `
+    truncate -s 1024M imx6.img
+    sudo mdconfig -f imx6.img -u0
 
-`gpart create -s mbr md0`
-`gpart add -t fat32 -b 1M -s 50M md0`
-`newfs_msdos -F32 /dev/md0s1`
-`gpart add -t freebsd md0`
-`sudo newfs /dev/md0s2`
+    gpart create -s mbr md0
+    gpart add -t fat32 -b 1M -s 50M md0
+    newfs_msdos -F32 /dev/md0s1
+    gpart add -t freebsd md0
+    sudo newfs /dev/md0s2
 
-`sudo dd if=u-boot of=md0 seek=2 --> This didn't seem to work`
-`#sudo dd if=u-boot.imx of=md0 seek=2`
-`#540+0 records in`
-`#540+0 records out`
-`#276480 bytes transferred in 0.016680 secs (16575537 bytes/sec)`
+    sudo dd if=u-boot of=md0 seek=2 --> This didn't seem to work
+    make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/memdisk installworld distribution 
+    make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/memdisk installkernel
+    umount /mnt
+    mdconfig -d -u0
+    sysctl kern.geom.debugflags=16
+    dd if=imx6.img of=/dev/da0 bs=4096k
 
-`make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/memdisk installworld distribution `
-`make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/memdisk installkernel`
-`umount /mnt `
-`mdconfig -d -u0 `
-`sysctl kern.geom.debugflags=16 `
-`dd if=imx6.img of=/dev/da0 bs=4096k`
+I have not verified this is correct code.
