@@ -1,5 +1,5 @@
 
-So you said you have been over the crossbuild and sd card image pages already and things are still fuzzy? Crochet is a great tool that produces standardized images for many supported platforms, but the scripts add a layer of complexity that is a setback when you are first learning to build FreeBSD for arm. SO, here are my build steps. I feel this is original content as I built up this information over years of tears and more tears (ask the guys on the email list how many tears they shed trying to help me through this!). However, this is largely the same information found on the FreeBSD wiki. 
+So you said you have been over the crossbuild and sd card image pages already and things are still fuzzy? [Crochet](https://github.com/freebsd/crochet) is a great tool that produces standardized images for many supported platforms, but the scripts add a layer of complexity that is a setback when you are first learning to build FreeBSD for arm. SO, here are my build steps. I feel this is original content as I built up this information over years of tears and more tears (ask the guys on the email list how many tears they shed trying to help me through this!). However, this is largely the same information found on the [FreeBSD Wiki](https://wiki.freebsd.org/FreeBSD/arm) . 
 
 The basic steps I use to build my image are:
 
@@ -145,5 +145,8 @@ https://wiki.freebsd.org/FreeBSD/arm/crossbuild
 
 
 **Build locations**
-I typically use a PC-BSD desktop computer as it's easy and I really like using ZFS. Up until recently I would do all my crossbuilding in a FreeBSD jail. The provided good isolation from my main system but had the drawback that copying files in and out of the jail was difficult due to security restrictions, albeit because I didn't have it set up very well. Since I have started building in my home directory without a jail, I can copy items much faster, but I have now run into a case where an update to my host computer broke my u-boot build. While not an insurmountable problem, it does create a case for using a jail to isolate your build tools from your host system (which you may need updates for!). 
+
+I typically use a PC-BSD desktop computer as it's easy and I really like using ZFS. Up until recently I would do all my crossbuilding in a FreeBSD jail. The provided good isolation from my main system but had the drawback that copying files in and out of the jail was difficult due to security restrictions, albeit because I didn't have it set up very well. 
+
+Since I have started building in my home directory without a jail, I can copy items much faster and generally have the freedom required to mount and unmount things from a single console, but I have now run into a case where an update to my host computer broke my u-boot build. While not an insurmountable problem, it does create a case for using a jail to isolate your build tools from your host system (which you may need updates for!). 
 
