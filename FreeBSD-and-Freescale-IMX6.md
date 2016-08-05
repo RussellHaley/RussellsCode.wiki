@@ -149,7 +149,8 @@ I typically use a PC-BSD desktop computer as it's easy and I really like using Z
 Since I have started building in my home directory without a jail, I can copy items much faster and generally have the freedom required to mount and unmount things from a single console, but I have now run into a case where an update to my host computer broke my u-boot build. While not an insurmountable problem, it does create a case for using a jail to isolate your build tools from your host system (which you may need updates for!). 
 
 **Booting From NAND**
-On the older Digi Imx53 platform a jumper could be set to toggle the boot location from sd to in internal nand flash. I had experimented with running u-boot from nand which can in turn could be used to load the kernel file from SD using u-boot variables and commands. Once the kernel was running I could then mount a USB rootfs. I only had this working for a week or so before I broke it again and could never get it running a second time.
+
+On the older Digi Imx53 platform a jumper could be set to toggle the boot location from the sd card(s) to an internal nand flash. I had experimented with running u-boot from nand which can in turn could be used to load the kernel file from SD using u-boot variables and commands. Once the kernel was running I could then mount a USB rootfs. I only had this working for a week or so before I broke it again and could never get it running a second time.
 
 However, my projected next attempt was to copy the kernel onto the nand flash using u-boot commands through the command line terminal and then updating u-boot to load the kernel directly from nand. This could technically also be done using ubldr as well. Here are some notes that outlined a script to do this:
 
@@ -198,5 +199,7 @@ The important part would be this:
     setenv install_kernel 'era ${kernel_addr} + ${kernel_size};cp.b
     ${loadaddr} ${kernel_addr} ${kernel_size}'
 
-which would load the kernel into memory using tftp, erasing whatever is on the nand using era and then using cp.d to write the kernel to the nand. None of this was ever attempted and this should be considered pseudo-code not a working prototype.
+which would load the kernel into memory using tftp, erasing whatever is on the nand blocks we needed using era and then using cp.d to write the kernel to the nand. 
+
+_None of this was ever attempted and this should be considered pseudo-code not a working prototype_. Moreover, I am SURE there is an easier way to do this. In the end, if you could achieve something like this using ubldr instead of loading the kernel directly, you could then still have a standard image on some other medium (including an updatable kernel) and also utilize what would otherwise be an unused nand chip.
 
