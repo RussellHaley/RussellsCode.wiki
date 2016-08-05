@@ -4,9 +4,10 @@ You said you have been over the crossbuild and sd card image pages already thoug
 ## 1. Build everything. 
 
 Set up a Projects directory under our home folder. 
-mkdir -p ~/Projects/hummingboard/src
 
-I have a core i7 and an SSD so I load up the jobs with -j10
+    mkdir -p ~/Projects/hummingboard/src
+
+I have a core i7 and an SSD so I load up the number of concurrent jobs with -j10 or -j20
 
     svn checkout https://svn0.us-west.FreeBSD.org/base/head .../src
 OR
@@ -41,6 +42,7 @@ I believe my notes here differ from the crochet install. It's been a long time s
 
     gpart add -t freebsd da4
     sudo newfs /dev/da4s2
+   
     sudo mount /dev/da4s1 /mnt/fatpart
     sudo mount /dev/da4s2 /mnt/bsdpart
 
@@ -48,8 +50,8 @@ I believe my notes here differ from the crochet install. It's been a long time s
 
 For the hummingboard, we can use the sysutil/u-boot-cubox-hummingboard port:
 
-cd /usr/ports/sysutils/u-boot-cubox-hummingboard/
-sudo make
+    cd /usr/ports/sysutils/u-boot-cubox-hummingboard/
+    sudo make
 
 the output can be found in a folder such as:
 /usr/ports/sysutils/u-boot-cubox-hummingboard/work/stage/usr/local/share/u-boot/u-boot-cubox-hummingboard
@@ -71,7 +73,7 @@ the output can be found in a folder such as:
 ## 5. Copy ubldr into the msdos partition
 > TODO
 
-## 6. Install the userland
+## 6. Install the Userland
     make -DNO_CLEAN TARGET=arm TARGET_ARCH=armv6 DESTDIR=/mnt/bsdpart installworld distribution 
 
 ## 7. Install the kernel
@@ -91,7 +93,7 @@ and the main build page is:
 https://www.freebsd.org/cgi/man.cgi?query=build&apropos=0&sektion=0&manpath=FreeBSD+11-current&arch=default&format=html
 
 
-Note: Creating a minimalist installation can also be achieved using NANOBSD, which is currently under construction by Warner Losh, but I don't know too much more than this. a
+Note: Creating a minimalist installation can also be achieved using NANOBSD, which is currently under construction by Warner Losh, but I don't know too much more than this. But here are some references of unknown freshness.
 
 https://bsdrp.net/documentation/technical_docs/nanobsd
 
