@@ -1,4 +1,5 @@
 ## Disclaimer
+
 Support for FreeBSD is in early stages.
 Instructions bellow may or may not give you what you want. 
 Get ready for bumpy road.
@@ -6,27 +7,34 @@ You have been warned!
 Tested only on basic FreeBSD 11.0 image.
 
 ## Overview
+
 ### Runtime vs. Software Development Kit (SDK)
+
 In general, there are two products - Runtime and SDK. The Runtime (among other functions), converts the Intermediary Language code (IL) to runnable binaries that are executed on the target system. The SDK consists of the base components that are used by developers to write software. 
 
 There are two parts to each product: Platform specific code, and "managed" dotnet components. The platform specific code is built using autogen, cmake (and some python) and compiled against standard C libraries with standard C/C++ compilers (GCC, Clang, musl). The managed dotnet components, however, are built using managed tools written in C# against DotNet. On Windows, this is supported by the .Net Framework and Visual Studio. On Linux, this is supported by DotNetCore 1.0. As FreeBSD does not (fully) support either, we have the following choices:
 - Import the managed components in binary format from another platform
 - Build the components with Mono
+
 This instruction set focuses on the former. 
 
 ### Repositories
+
 There is no single git Repository that represents the entire dotnet core build. It is very difficult at this point to get all the parts glued together. This cohesion will be needed at some point for adding package to ports collection, but is not currently in scope for these instructions. [Source-build](https://github.com/dotnet/source-build) project is trying to make build easier and support OS vendors. 
 
 If you are looking for bleeding edge code, please use the freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
 
 ### Building .NET repos
+
 In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We willwill attempt to build all the repos in reverse order, starting with the coreclr. Most repos build debug version by default which one can override by appending  -release or the release keyword to various build instructions.
 
 ### Updates
+
 * 10/04/17: tw- merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
 * 11/08/17: re-org. Added Windows build links
 
-## Building coreclr 
+## Building coreclr
+
 First of all, one needs usual .NET build dependencies. 
 
 `pkg install cmake git llvm39 icu libunwind bash python2 krb5`
@@ -39,6 +47,7 @@ To build FreeBSD native parts of coreclr run:
 
 
 ### Building Corelib
+
 Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
 Long run this can be done by mono or via some other means. For now, we will use Linux to do managed parts of the build. Original documentation for [1.x](https://github.com/dotnet/coreclr/blob/master/Documentation/building/freebsd-instructions.md) used Windows. 
@@ -46,22 +55,27 @@ It is **mandatory** that managed part needs to be built from same branch and/or 
 Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug.  
 
 ### Building corelib on Windows 
-Common Language Runtime (coreclr)
+
+The entire coreclr can be built on Windows by following these instructions:
+
 https://github.com/dotnet/coreclr/blob/master/Documentation/building/windows-instructions.md
+
 Runtime allows to run C# assemblies on FreeBSD. SDK allows to develop and build assemblies on FreeBSD.
 End goal is to support both for right now the focus is on getting runtime working properly.
 
 ### Building corelib on Linux
+
 There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
 
-#### Linux (and other platform) assemblies can be "crossgen"ed. That is optimization which would put in native code for given platform. 
+Linux (and other platform) assemblies can be "crossgen"ed. That is optimization which would put in native code for given platform. 
+
 ```
-Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.
-```
+Unhandled Exception: System.BadImageFormatException: Could not load file or assembly 'System.Runtime, Version=4.2.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. An attempt was made to load a program with an incorrect format.```
 
 You can use 'file' utility to get basic info about assembly:
 
 ```file foo.dll
+
 System.Private.CoreLib.dll: PE32+ executable (DLL) (console) x86-64 Mono/.Net assembly, for MS Windows
 vs
 file foo.dll: PE32 executable (DLL) (console) Intel 80386 Mono/.Net assembly, for MS Windows
