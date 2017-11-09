@@ -26,7 +26,7 @@ If you are looking for bleeding edge code, please use the freebsd branch from [w
 
 ### Building .NET repos
 
-In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We willwill attempt to build all the repos in reverse order, starting with the coreclr. Most repos build debug version by default which one can override by appending  -release or the release keyword to various build instructions.
+In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repos build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
 
 ### Updates
 
@@ -35,11 +35,11 @@ In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr
 
 ## Building coreclr
 
-First of all, one needs usual .NET build dependencies. 
+First of all, one needs the usual build dependencies:
 
 `pkg install cmake git llvm39 icu libunwind bash python2 krb5`
 
-The build system expects all the clang/llvm tools to exist with version number. The default 3.8 should be sufficient but it was difficult to use with current build system. 
+The build system expects all the clang/llvm tools to exist with version number. The clang 3.8 should be sufficient but it was difficult to use with current build system. This instruction was built using clang 3.9.
 
 To build FreeBSD native parts of coreclr run:
 
@@ -48,11 +48,11 @@ To build FreeBSD native parts of coreclr run:
 
 ### Building Corelib
 
-Second part of coreclr is corelib. That part is managed code and it expects functional SDK.
+Second part of coreclr is corelib. This component is the managed code and it expects a functional SDK.
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
-Long run this can be done by mono or via some other means. For now, we will use Linux to do managed parts of the build. Original documentation for [1.x](https://github.com/dotnet/coreclr/blob/master/Documentation/building/freebsd-instructions.md) used Windows. 
-It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
-Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug.  
+
+* Note: It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
+Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug. *
 
 ### Building corelib on Windows 
 
@@ -142,19 +142,28 @@ To run all tests use 'tests/runtests.sh' where:
     testNativeBinDir = /home/furt/git/wfurt-coreclr/bin/obj/Linux.x64.Release/tests
 ```
 
-
-
 ## Building CoreFX
+
 CoreFX provides set of libraries providing compliance with .net standard - 2.0 in current state. 
 That is essentially needed to run any decent application. The challenges here are similar to challenges to building coreCLR. However build of corefx has some preliminary support for cross-targeting platforms. 
 Some managed code in CoreFX has OS specific implementations and we need to pick proper one to run properly on FreeBSD. 
 
+### Building native components
+
+To Build native parts on FreeBSD
+
+```
+./src/Native/build-native.sh -clang3.9 -release
+```
+
 ### Building managed components on Windows
+
 To build the manage components in Windows please follow the instructions here:
 Framework (corefx):
 https://github.com/dotnet/corefx/blob/master/Documentation/building/windows-instructions.md
 
 ### Building managed components on GNU/Linux
+
 To build managed parts on GNU/Linux
 : 
 ```
@@ -168,12 +177,8 @@ rm -rf bin/obj/FreeBSD.x64.Debug bin/FreeBSD.x64.Debug/native
 ```
 Cmake may get confused is it sees old artifacts. 
 
-To Build native parts on FreeBSD
-```
-./src/Native/build-native.sh -clang3.9 -release
-```
+## Testing
 
-#### Testing
 Steps bellow need changes from wfurt/corefx. Pull from there or get patches. 
 For now, there are some unusual steps. The copy instructions assume core-setup, corefx and coreclr are in same diectory next to each other. 
 
