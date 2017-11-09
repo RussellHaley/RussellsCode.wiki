@@ -24,14 +24,9 @@ There is no single git Repository that represents the entire dotnet core build. 
 
 If you are looking for bleeding edge code, please use the freebsd branch from [wfurt/coreclr](https://github.com/wfurt/coreclr), [wfurt/corefx](https://github.com/wfurt/corefx) and [wfurt/core-setup](https://github.com/wfurt/core-setup).
 
-### Building .NET repos
+### Building the .NET Repositories
 
 In a simplified way, the build dependencies are cli->core-setup->corefx->coreclr. The Command Line Interface (cli) needs a number of components like msbuild and the Roslyn compiler. We will attempt to build all the repos in reverse order, starting with the coreclr and the corefx. Most repos build debug version by default. To change build configuration, append  -release or the release keyword to various build instructions.
-
-### Updates
-
-* 10/04/17: tw- merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
-* 11/08/17: re-org. Added Windows build links
 
 ## Building coreclr
 
@@ -41,20 +36,20 @@ First of all, one needs the usual build dependencies:
 
 The build system expects all the clang/llvm tools to exist with version number. The clang 3.8 should be sufficient but it was difficult to use with current build system. This instruction was built using clang 3.9.
 
-To build FreeBSD native parts of coreclr run:
+To build the FreeBSD native parts of coreclr run:
 
 `./build.sh -clang3.9 -release`
 
 
-### Building Corelib
+### Building corelib
 
-Second part of coreclr is corelib. This component is the managed code and it expects a functional SDK.
+The second part of coreclr is corelib. This component is the managed code and it expects a functional SDK.
 This is normally solved by using older version for build (does not exist yet for FreeBSD).
 
 * Note: It is **mandatory** that managed part needs to be built from same branch and/or commit hash.
 Also debug/release flavors are not binary compatible. Managed and native part needs to either be both release or both debug. *
 
-### Building corelib on Windows 
+#### Building corelib on Windows 
 
 The entire coreclr can be built on Windows by following these instructions:
 
@@ -63,7 +58,7 @@ https://github.com/dotnet/coreclr/blob/master/Documentation/building/windows-ins
 Runtime allows to run C# assemblies on FreeBSD. SDK allows to develop and build assemblies on FreeBSD.
 End goal is to support both for right now the focus is on getting runtime working properly.
 
-### Building corelib on Linux
+#### Building corelib on Linux
 
 There are two caveats (aside from inconvenience) we need to overcome with Linux build. 
 
@@ -114,7 +109,7 @@ Copy that to FreeBSD system to `bin/Product/FreeBSD.x64.Release` directory.
 To make debug easier copy also `bin/Product/Linux.x64.Release/PDB/System.Private.CoreLib.pdb` to same location.
 That will be handy for analyzing stack traces. 
 
-## Verification and testing
+## Verification and Testing
 If everything is OK, one should be able to run simple assembly on FreeSBD now.
 
 To run PAL tests do from coreclr root:
@@ -226,3 +221,8 @@ export COREHOST_TRACE=1                       # traces loading of assemblies and
 export COMPlus_ZapDisable=1                   # ignores native code in assemblies 
 export BUILDTOOLS_SKIP_CROSSGEN=1             # attempt to NOT cross-gen - works only in some repos
 ```
+
+## Updates
+
+* 10/04/17: tw- merges done for coreclr and core-setp. Simplified instructions for coreclr, syntax change for osgroup
+* 11/08/17: rh - re-org. Added Windows build links
